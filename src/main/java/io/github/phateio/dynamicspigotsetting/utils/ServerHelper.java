@@ -1,6 +1,8 @@
 package io.github.phateio.dynamicspigotsetting.utils;
 
+import io.papermc.paper.configuration.WorldConfiguration;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 
 public class ServerHelper {
 
@@ -9,19 +11,23 @@ public class ServerHelper {
     }
 
     static public double getItemMerge() {
-        return MinecraftServer.getServer().getAllLevels().iterator().next().spigotConfig.itemMerge;
+        return mergeRadius(MinecraftServer.getServer().getAllLevels().iterator().next()).item;
     }
 
     static public void setItemMerge(double radius) {
-        MinecraftServer.getServer().getAllLevels().forEach((ws) -> ws.spigotConfig.itemMerge = radius);
+        MinecraftServer.getServer().getAllLevels().forEach((ws) -> mergeRadius(ws).item = radius);
     }
 
     static public double getExpMerge() {
-        return MinecraftServer.getServer().getAllLevels().iterator().next().spigotConfig.expMerge;
+        return mergeRadius(MinecraftServer.getServer().getAllLevels().iterator().next()).experience;
     }
 
     static public void setExpMerge(double radius) {
-        MinecraftServer.getServer().getAllLevels().forEach((ws) -> ws.spigotConfig.expMerge = radius);
+        MinecraftServer.getServer().getAllLevels().forEach((ws) -> mergeRadius(ws).experience = radius);
+    }
+
+    static private WorldConfiguration.Entities.Behavior.MergeRadius mergeRadius(ServerLevel level) {
+        return level.paperConfig().entities.behavior.mergeRadius;
     }
 
 }

@@ -6,8 +6,9 @@ plugins {
     alias(libs.plugins.paperweight.userdev)
 }
 
-val versionPlugin = "1.3"
-val versionMinecraft = "1.21.11"
+val versionPlugin = "1.4"
+val versionMinecraft = "26.4"
+val paperBuild = "64"
 
 group = "io.github.phateio"
 version = "$versionPlugin-mc${versionMinecraft.replace('.', '_')}"
@@ -18,14 +19,14 @@ repositories {
 }
 
 dependencies {
-    paperweight.paperDevBundle("$versionMinecraft-R0.1-SNAPSHOT")
+    paperweight.paperDevBundle("$versionMinecraft.build.$paperBuild-alpha")
 }
 
 paperweight {
     reobfArtifactConfiguration = io.papermc.paperweight.userdev.ReobfArtifactConfiguration.MOJANG_PRODUCTION
 
     javaLauncher = javaToolchains.launcherFor {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
 

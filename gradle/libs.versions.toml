@@ -2,7 +2,7 @@
 io-papermc-paper-paper-api = "1.21.10-R0.1-SNAPSHOT"
 org-spigotmc-spigot = "1.21.10-R0.1-SNAPSHOT"
 plugin-yml = "0.8.0" # https://github.com/eldoriarpg/plugin-yml/releases
-paperweight = "2.0.0-beta.19" # https://github.com/PaperMC/paperweight/releases
+paperweight = "2.0.0-beta.21" # https://github.com/PaperMC/paperweight/releases
 
 [plugins]
 yml-bukkit = { id = "de.eldoria.plugin-yml.bukkit", version.ref = "plugin-yml" }
